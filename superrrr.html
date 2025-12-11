@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>gui.js Loader</title>
+<style>
+  body { background:#0b1220; color:#e6f0f3; font-family:Arial; padding:20px; }
+  #container { width:100%; height:400px; border:1px solid #555; margin-top:20px; }
+  button { padding:10px 20px; font-size:16px; margin-top:10px; cursor:pointer; }
+</style>
+</head>
+<body>
+<h2>gui.js Loader</h2>
+<p>Click the button below to load your GUI into the container:</p>
+
+<button id="loadGuiBtn">Load GUI</button>
+<div id="container"></div>
+
+<script>
+// Wrap gui.js code in a function so it only runs when called
+function loadGui(target) {
+    // Example: target is the container div
+    try {
+        // If your gui.js modifies the DOM, redirect its output to the container
+        // For external gui.js, you can dynamically add it:
+        const script = document.createElement('script');
+        script.src = 'gui.js'; // path to your gui.js
+        script.onload = () => {
+            console.log('gui.js loaded successfully');
+            if (typeof initGui === 'function') {
+                initGui(target); // if gui.js has a function like initGui(container)
+            }
+        };
+        script.onerror = (e) => {
+            target.innerHTML = "<pre>❌ Failed to load gui.js</pre>";
+        };
+        target.appendChild(script);
+    } catch (e) {
+        target.innerHTML = "<pre>❌ Error: " + e.message + "</pre>";
+    }
+}
+
+// Button click triggers the GUI load
+document.getElementById('loadGuiBtn').addEventListener('click', () => {
+    const container = document.getElementById('container');
+    loadGui(container);
+});
+</script>
+
+</body>
+</html>
